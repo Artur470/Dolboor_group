@@ -13,8 +13,7 @@ if (menuToggle && navigation) {
             navigation.classList.remove('open');
         });
     });
-}
-// HERO VIDEO — SITE PLAYBACK CONTROL
+}// HERO BACKGROUND VIDEO
 const video = document.getElementById('heroVideo');
 
 if (video) {
@@ -23,29 +22,16 @@ if (video) {
     video.playsInline = true;
     video.loop = true;
 
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    video.setAttribute('autoplay', '');
-
-    const startVideo = async () => {
-        if (!video.paused) return;
-
-        try {
-            await video.play();
-        } catch (error) {
-            console.warn('Hero video autoplay blocked:', error.name);
+    const playVideo = () => {
+        if (video.paused) {
+            video.play().catch(error => {
+                console.warn('Hero autoplay unavailable:', error.name);
+            });
         }
     };
 
-    video.addEventListener('loadeddata', startVideo);
-    video.addEventListener('canplay', startVideo);
+    video.addEventListener('loadeddata', playVideo);
+    video.addEventListener('canplay', playVideo);
 
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-            startVideo();
-        }
-    });
-
-    startVideo();
+    playVideo();
 }
