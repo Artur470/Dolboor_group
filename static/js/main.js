@@ -13,7 +13,10 @@ if (menuToggle && navigation) {
             navigation.classList.remove('open');
         });
     });
-}// HERO BACKGROUND VIDEO
+}
+
+
+// HERO VIDEO
 const video = document.getElementById('heroVideo');
 
 if (video) {
@@ -22,16 +25,17 @@ if (video) {
     video.playsInline = true;
     video.loop = true;
 
-    const playVideo = () => {
-        if (video.paused) {
-            video.play().catch(error => {
-                console.warn('Hero autoplay unavailable:', error.name);
-            });
+    video.removeAttribute('controls');
+
+    const startVideo = async () => {
+        try {
+            await video.play();
+            console.log('Hero video started');
+        } catch (error) {
+            console.warn('Hero video could not autoplay:', error.name, error.message);
         }
     };
 
-    video.addEventListener('loadeddata', playVideo);
-    video.addEventListener('canplay', playVideo);
-
-    playVideo();
+    video.addEventListener('loadeddata', startVideo, { once: true });
+    startVideo();
 }

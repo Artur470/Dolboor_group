@@ -1365,20 +1365,11 @@ button {
     object-fit: cover;
     object-position: center center;
     z-index: 0;
-
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-select: none;
+    pointer-events: auto;
 }
 
 /* Hide native video controls */
-.hero-video::-webkit-media-controls,
-.hero-video::-webkit-media-controls-panel,
-.hero-video::-webkit-media-controls-start-playback-button,
-.hero-video::-webkit-media-controls-overlay-play-button {
-    display: none !important;
-    -webkit-appearance: none;
-}
+
 
 .hero-overlay {
     z-index: 1;
@@ -1386,5 +1377,6 @@ button {
 }
 
 .hero-content {
+    position: relative;
     z-index: 2;
 }
