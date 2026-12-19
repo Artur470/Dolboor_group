@@ -2,53 +2,52 @@
 const menuToggle = document.getElementById('menuToggle');
 const navigation = document.querySelector('.navigation');
 
-menuToggle.addEventListener('click', () => {
-    navigation.classList.toggle('open');
-});
-
-document.querySelectorAll('.navigation a').forEach(link => {
-    link.addEventListener('click', () => {
-        navigation.classList.remove('open');
+// MOBILE MENU
+if (menuToggle && navigation) {
+    menuToggle.addEventListener('click', () => {
+        navigation.classList.toggle('open');
     });
-});
 
+    document.querySelectorAll('.navigation a').forEach(link => {
+        link.addEventListener('click', () => {
+            navigation.classList.remove('open');
+        });
+    });
+}
 
-// HERO VIDEO — надежный запуск на мобильных устройствах
-document.addEventListener("DOMContentLoaded", function () {
-    const video = document.getElementById("heroVideo");
+// HERO VIDEO — AUTOPLAY
+const video = document.getElementById('heroVideo');
 
-    if (!video) return;
-
+if (video) {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
 
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
     function startHeroVideo() {
         if (!video.paused) return;
 
-        const playPromise = video.play();
-
-        if (playPromise !== undefined) {
-            playPromise.catch(() => {
-                console.log("Автовоспроизведение ожидает разрешения браузера");
-            });
-        }
+        video.play().catch(error => {
+            console.log('Video autoplay blocked:', error);
+        });
     }
 
-    video.addEventListener("loadedmetadata", startHeroVideo);
-    video.addEventListener("canplay", startHeroVideo);
+    video.addEventListener('loadeddata', startHeroVideo);
+    video.addEventListener('canplay', startHeroVideo);
 
-    window.addEventListener("pageshow", startHeroVideo);
+    window.addEventListener('pageshow', startHeroVideo);
 
-    document.addEventListener("visibilitychange", function () {
+    document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
             startHeroVideo();
         }
     });
 
-    // Повторная попытка после первого касания
-    document.addEventListener("touchstart", startHeroVideo, { once: true });
-    document.addEventListener("click", startHeroVideo, { once: true });
+    document.addEventListener('touchstart', startHeroVideo, { once: true });
+    document.addEventListener('click', startHeroVideo, { once: true });
 
     startHeroVideo();
-});
+}

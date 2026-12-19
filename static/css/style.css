@@ -1348,3 +1348,20 @@ button {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Убираем системную кнопку воспроизведения iPhone */
+.hero-video::-webkit-media-controls {
+    display: none !important;
+    -webkit-appearance: none;
+}
+
+.hero-video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+}
+
+.hero-video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+}
