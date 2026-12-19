@@ -306,24 +306,74 @@ button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 22px;
 
     margin-top: 32px;
-    padding: 15px 24px;
+    padding: 17px 25px;
 
     color: #111;
     background: #fff;
     border: 1px solid #fff;
-    border-radius: 3px;
+    border-radius: 2px;
 
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.7px;
 
     transition: all 0.3s ease;
 }
+.button-arrow {
+    position: relative;
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
 
+.button-arrow::before {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    top: 2px;
+    right: 2px;
+
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+}
+
+.button-arrow::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 1.5px;
+    background: currentColor;
+
+    left: 0;
+    bottom: 3px;
+    transform: rotate(-45deg);
+    transform-origin: right center;
+}
+
+.primary-button:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    transform: translateY(-3px);
+}
+
+.primary-button:hover .button-arrow {
+    transform: translate(3px, -3px);
+}
+
+.primary-button:active {
+    transform: scale(0.98);
+}
+
+.button-arrow {
+    transition: transform 0.3s ease;
+}
 .primary-button span {
     display: inline-block;
     font-size: 19px;
@@ -759,6 +809,12 @@ button {
 
 @media (max-width: 1000px) {
 
+      .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
+    }
+
     .navigation {
         gap: 18px;
     }
@@ -808,6 +864,11 @@ button {
 }
 
 @media (max-width: 1200px) {
+      .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
+    }
     .hero-content {
         width: calc(100% - 80px);
         padding-top: 115px;
@@ -849,6 +910,11 @@ button {
         min-height: max(780px, 100svh);
         padding-top: 110px;
         padding-bottom: 28px;
+    }
+      .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
     }
 
     .hero-topline {
@@ -970,10 +1036,10 @@ button {
         line-height: 1.7;
     }
 
-   .primary-button {
-        padding: 14px 20px;
-        gap: 14px;
-        font-size: 11px;
+     .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
     }
 
     .primary-button span {
@@ -1010,10 +1076,10 @@ button {
         font-size: 10px;
     }
 
-     .primary-button {
-        padding: 14px 20px;
-        gap: 14px;
-        font-size: 11px;
+    .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
     }
 
     .primary-button span {
@@ -1106,6 +1172,11 @@ button {
      .hero-topline {
         font-size: 8px;
         letter-spacing: 1px;
+    }
+       .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
     }
 
     .hero-topline span:last-child {
@@ -1212,6 +1283,12 @@ button {
 ========================================= */
 
 @media (max-width: 380px) {
+
+      .primary-button {
+        padding: 16px 22px;
+        gap: 20px;
+        font-size: 12px;
+    }
 
     .container {
         width: 92%;
