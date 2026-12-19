@@ -1,0 +1,360 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Architect4U — Мир современной архитектуры</title>
+    <meta name="description" content="Architect4U — мир современной архитектуры, дизайна, истории зданий и уникальных проектов.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="/" class="logo">
+            <img src="{% static 'images/dolboorbuilding_logo_circle.png' %}" alt="Architect4U" class="logo-image">
+        </a>
+
+        <nav class="navigation">
+            <a href="#home" class="active">Главная</a>
+            <a href="#about">О проекте</a>
+            <a href="#architecture">Направления</a>
+            <a href="#articles">Журнал</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+
+        <a href="#articles" class="header-button">Исследовать <span>↗</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <video class="hero-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+        <source src="{% static 'video/Architectural%20Construction%20Animation%20(online-video-cutter.com).mp4' %}" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-topline">
+            <span>ARCHITECTURE / DESIGN / CULTURE</span>
+            <span>EST. 2026 — ISSUE 01</span>
+        </div>
+
+        <div class="hero-main">
+
+            <div class="hero-label">
+                <span class="label-line"></span>
+                МИР СОВРЕМЕННОЙ АРХИТЕКТУРЫ
+            </div>
+
+            <h1>
+                Архитектура —
+                <br>
+                искусство
+                <span>создавать</span>
+                пространство.
+            </h1>
+
+            <p class="hero-description">
+                Откройте мир уникальных зданий, архитектурных стилей
+                и смелых идей, которые меняют наше представление
+                о пространстве.
+            </p>
+
+            <a href="#architecture" class="primary-button">
+                Исследовать мир <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>01 / 04</span>
+            <span>ARCHITECTURE · DESIGN · CULTURE</span>
+            <a href="#about">ЛИСТАЙТЕ ВНИЗ ↓</a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+
+        <div class="container about-grid">
+
+            <div class="section-heading">
+                <span class="eyebrow">01 — О ПРОЕКТЕ</span>
+
+                <h2>
+                    Пространство,
+                    <br>
+                    которое
+                    <span>вдохновляет.</span>
+                </h2>
+            </div>
+
+            <div class="about-text">
+                <p>
+                    Архитектура — это больше, чем здания и сооружения.
+                    Это отражение культуры, истории, технологий
+                    и человеческого мышления.
+                </p>
+
+                <p>
+                    Architect4U — информационная платформа,
+                    посвящённая миру архитектуры. Здесь вы сможете
+                    изучать архитектурные направления, узнавать
+                    об известных проектах и открывать новые идеи.
+                </p>
+
+                <a href="#articles" class="text-link">
+                    Узнать больше <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ARCHITECTURE -->
+    <section class="architecture section" id="architecture">
+
+        <div class="container">
+
+            <div class="section-top">
+                <div>
+                    <span class="eyebrow">02 — НАПРАВЛЕНИЯ</span>
+                    <h2>Мир архитектуры</h2>
+                </div>
+
+                <p>
+                    От классического наследия до смелых
+                    современных архитектурных решений.
+                </p>
+            </div>
+
+            <div class="architecture-grid">
+
+                <article class="architecture-card card-large">
+                    <div class="card-image modern-image"></div>
+
+                    <div class="card-info">
+                        <span>01 / STYLE</span>
+                        <h3>Современная архитектура</h3>
+                        <p>Новые формы, технологии и идеи.</p>
+                    </div>
+                </article>
+
+                <article class="architecture-card">
+                    <div class="card-image historical-image"></div>
+
+                    <div class="card-info">
+                        <span>02 / STYLE</span>
+                        <h3>Историческая архитектура</h3>
+                        <p>Наследие прошлых эпох.</p>
+                    </div>
+                </article>
+
+                <article class="architecture-card">
+                    <div class="card-image minimal-image"></div>
+
+                    <div class="card-info">
+                        <span>03 / STYLE</span>
+                        <h3>Минимализм</h3>
+                        <p>Простота, геометрия и пространство.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FEATURE -->
+    <section class="feature section">
+
+        <div class="feature-image"></div>
+
+        <div class="container feature-content">
+
+            <span class="eyebrow">03 — АРХИТЕКТУРА И ИДЕИ</span>
+
+            <h2>
+                Каждое здание
+                <br>
+                рассказывает
+                <span>свою историю.</span>
+            </h2>
+
+            <p>
+                За каждой архитектурной формой стоят идеи,
+                люди, история и уникальный подход
+                к созданию пространства.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- ARTICLES -->
+    <section class="articles section" id="articles">
+
+        <div class="container">
+
+            <div class="section-top">
+                <div>
+                    <span class="eyebrow">04 — ИНФОРМАЦИЯ</span>
+                    <h2>Статьи и материалы</h2>
+                </div>
+
+                <p>
+                    Знания, исследования и интересные
+                    истории из мира архитектуры.
+                </p>
+            </div>
+
+            <div class="articles-grid">
+
+                <article class="article-card">
+                    <div class="article-image article-image-one"></div>
+
+                    <div class="article-meta">
+                        <span>ИСТОРИЯ</span>
+                        <span>01</span>
+                    </div>
+
+                    <h3>История развития мировой архитектуры</h3>
+
+                    <a href="#contact" class="text-link">
+                        Читать статью ↗
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image article-image-two"></div>
+
+                    <div class="article-meta">
+                        <span>ДИЗАЙН</span>
+                        <span>02</span>
+                    </div>
+
+                    <h3>Современные тенденции в архитектуре</h3>
+
+                    <a href="#contact" class="text-link">
+                        Читать статью ↗
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image article-image-three"></div>
+
+                    <div class="article-meta">
+                        <span>ТЕХНОЛОГИИ</span>
+                        <span>03</span>
+                    </div>
+
+                    <h3>Будущее архитектуры и новые технологии</h3>
+
+                    <a href="#contact" class="text-link">
+                        Читать статью ↗
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+
+    <div class="container">
+
+        <div class="footer-top">
+
+            <a href="/" class="logo footer-logo">
+                ARCHITECT<span>4U</span>
+            </a>
+
+            <p>
+                Исследуем архитектуру.
+                <br>
+                Открываем новые пространства.
+            </p>
+
+            <a href="#home" class="back-top">Наверх ↑</a>
+
+        </div>
+
+        <div class="footer-contacts">
+
+            <a href="https://wa.me/996509165125" target="_blank" rel="noopener noreferrer" class="footer-contact">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>+996 509 165 125</span>
+            </a>
+
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="footer-contact">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Telegram</span>
+            </a>
+
+            <a href="mailto:info@architect4u.com" class="footer-contact">
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@architect4u.com</span>
+            </a>
+
+            <div class="footer-contact">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Bishkek, Kyrgyzstan</span>
+            </div>
+
+            <a href="tel:+996509165125" class="footer-contact">
+                <i class="fa-solid fa-phone"></i>
+                <span>Contact Us</span>
+            </a>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 ARCHITECT4U</span>
+            <span>ARCHITECTURE · DESIGN · CULTURE</span>
+        </div>
+
+    </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>
