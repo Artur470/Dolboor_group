@@ -14,40 +14,38 @@ if (menuToggle && navigation) {
         });
     });
 }
-
-// HERO VIDEO — AUTOPLAY
+// HERO VIDEO — SITE PLAYBACK CONTROL
 const video = document.getElementById('heroVideo');
 
 if (video) {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    video.loop = true;
 
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.setAttribute('webkit-playsinline', '');
+    video.setAttribute('autoplay', '');
 
-    function startHeroVideo() {
+    const startVideo = async () => {
         if (!video.paused) return;
 
-        video.play().catch(error => {
-            console.log('Video autoplay blocked:', error);
-        });
-    }
+        try {
+            await video.play();
+        } catch (error) {
+            console.warn('Hero video autoplay blocked:', error.name);
+        }
+    };
 
-    video.addEventListener('loadeddata', startHeroVideo);
-    video.addEventListener('canplay', startHeroVideo);
-
-    window.addEventListener('pageshow', startHeroVideo);
+    video.addEventListener('loadeddata', startVideo);
+    video.addEventListener('canplay', startVideo);
 
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
-            startHeroVideo();
+            startVideo();
         }
     });
 
-    document.addEventListener('touchstart', startHeroVideo, { once: true });
-    document.addEventListener('click', startHeroVideo, { once: true });
-
-    startHeroVideo();
+    startVideo();
 }
