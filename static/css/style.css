@@ -116,34 +116,32 @@ button {
 .navigation a.active::after {
     width: 100%;
 }
-
 .header-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 10px;
 
-    padding: 14px 22px;
+    padding: 12px 20px;
 
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--gold);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 4px;
 
-    color: #fff;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     text-decoration: none;
-    text-transform: uppercase;
 
-    transition: all 0.3s ease;
+    transition: all .3s ease;
 }
 
 .header-button:hover {
     background: var(--gold);
-    border-color: var(--gold);
     color: var(--dark);
-    transform: translateY(-2px);
+    border-color: var(--gold);
+    transform: translateY(-3px);
 }
 
 .header-button span {
