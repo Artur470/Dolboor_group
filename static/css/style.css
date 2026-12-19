@@ -188,8 +188,8 @@ button {
     height: 100%;
     object-fit: cover;
     object-position: center center;
-    z-index: -2;
-    pointer-events: none;
+    z-index: 0;
+    pointer-events: auto;
 }
 
 
@@ -197,7 +197,8 @@ button {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 1;
+    pointer-events: none;
     background:
         linear-gradient(
             90deg,
@@ -218,7 +219,8 @@ button {
 
 .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    pointer-events: none;
     width: min(100% - 100px, 1440px);
     min-height: 100vh;
     min-height: 100svh;
@@ -229,6 +231,11 @@ button {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.hero-content a,
+.hero-content button {
+    pointer-events: auto;
 }
 
 .hero-topline {
@@ -1350,18 +1357,3 @@ button {
 }
 
 
-/* Убираем системную кнопку воспроизведения iPhone */
-.hero-video::-webkit-media-controls {
-    display: none !important;
-    -webkit-appearance: none;
-}
-
-.hero-video::-webkit-media-controls-start-playback-button {
-    display: none !important;
-    -webkit-appearance: none;
-}
-
-.hero-video::-webkit-media-controls-overlay-play-button {
-    display: none !important;
-    -webkit-appearance: none;
-}
