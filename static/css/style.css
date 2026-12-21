@@ -66,7 +66,7 @@ button {
     transform: translateY(0);
 
     transition:
-        transform .35s ease,
+        transform .22s ease,
         background .3s ease,
         border-color .3s ease,
         box-shadow .3s ease;
@@ -74,15 +74,14 @@ button {
 
 
 .header.scrolled {
-    background: rgba(17, 17, 17, .90);
-    border-bottom-color: rgba(255, 255, 255, .10);
+    background: rgba(17, 17, 17, .30);
+    border-bottom-color: rgba(255, 255, 255, .08);
 
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
 
-    box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
 }
-
 .header.header-hidden {
     transform: translateY(-100%);
 }

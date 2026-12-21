@@ -62,8 +62,8 @@ if (siteHeader) {
         if (menuIsOpen) {
             siteHeader.classList.remove('header-hidden');
         } else if (
-            currentScrollY > lastScrollY + 8 &&
-            currentScrollY > 140
+            currentScrollY > lastScrollY + 3 &&
+            currentScrollY > 20
         ) {
             siteHeader.classList.add('header-hidden');
         } else if (currentScrollY < lastScrollY - 8) {
