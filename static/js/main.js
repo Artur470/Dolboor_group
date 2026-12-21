@@ -39,3 +39,19 @@ if (video) {
     video.addEventListener('loadeddata', startVideo, { once: true });
     startVideo();
 }
+
+
+// FIXED HEADER — SCROLL EFFECT
+const siteHeader = document.querySelector('.header');
+
+if (siteHeader) {
+    const updateHeader = () => {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 20);
+    };
+
+    updateHeader();
+
+    window.addEventListener('scroll', updateHeader, {
+        passive: true
+    });
+}
