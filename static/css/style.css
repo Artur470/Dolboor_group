@@ -948,6 +948,17 @@ html {
 
 @media (max-width: 768px) {
 
+
+    .navigation.open {
+        background: rgba(17, 17, 17, .30);
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+    }
+
      .header-button {
         padding: 12px 16px;
         gap: 12px;
