@@ -109,6 +109,15 @@ html {
 }
 
 .navigation {
+
+
+    background: rgba(17, 17, 17, .30);
+
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
     display: flex;
     align-items: center;
     gap: 36px;
