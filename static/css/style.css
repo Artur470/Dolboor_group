@@ -71,8 +71,8 @@ button {
 
 
 .header.scrolled {
-    background: rgba(17, 17, 17, .45);
-    border-bottom-color: rgba(255, 255, 255, .12);
+    background: rgba(17, 17, 17, .25);
+    border-bottom-color: rgba(255, 255, 255, .10);
 
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
