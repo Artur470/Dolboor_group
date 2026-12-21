@@ -63,21 +63,29 @@ button {
     background: transparent;
     border-bottom: 1px solid rgba(255, 255, 255, .15);
 
+    transform: translateY(0);
+
     transition:
-        background-color .3s ease,
+        transform .35s ease,
+        background .3s ease,
         border-color .3s ease,
-        backdrop-filter .3s ease;
+        box-shadow .3s ease;
 }
 
 
 .header.scrolled {
-    background: rgba(17, 17, 17, .25);
+    background: rgba(17, 17, 17, .90);
     border-bottom-color: rgba(255, 255, 255, .10);
 
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
 }
 
+.header.header-hidden {
+    transform: translateY(-100%);
+}
 html {
     scroll-padding-top: 100px;
 }

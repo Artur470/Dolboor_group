@@ -40,18 +40,42 @@ if (video) {
     startVideo();
 }
 
-
-// FIXED HEADER — SCROLL EFFECT
+// SMART HEADER
 const siteHeader = document.querySelector('.header');
+const headerNavigation = document.querySelector('.navigation');
 
 if (siteHeader) {
-    const updateHeader = () => {
-        siteHeader.classList.toggle('scrolled', window.scrollY > 20);
-    };
+    let lastScrollY = window.scrollY;
 
-    updateHeader();
+    const updateHeader = () => {
+        const currentScrollY = Math.max(window.scrollY, 0);
+        const menuIsOpen = headerNavigation?.classList.contains('open');
+
+        if (currentScrollY <= 20) {
+            siteHeader.classList.remove('scrolled', 'header-hidden');
+            lastScrollY = currentScrollY;
+            return;
+        }
+
+        siteHeader.classList.add('scrolled');
+
+        if (menuIsOpen) {
+            siteHeader.classList.remove('header-hidden');
+        } else if (
+            currentScrollY > lastScrollY + 8 &&
+            currentScrollY > 140
+        ) {
+            siteHeader.classList.add('header-hidden');
+        } else if (currentScrollY < lastScrollY - 8) {
+            siteHeader.classList.remove('header-hidden');
+        }
+
+        lastScrollY = currentScrollY;
+    };
 
     window.addEventListener('scroll', updateHeader, {
         passive: true
     });
+
+    updateHeader();
 }
